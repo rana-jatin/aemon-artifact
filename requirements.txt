@@ -1,0 +1,13 @@
+# Runtime dependency for the LIVE agent path only. `python run_eval.py --dry-run`
+# and the entire pytest suite run on the standard library alone — no install
+# required — which is what makes the dry run the free, offline CI path.
+#
+# Pinned to a floor known to expose client.chat.completions.create with the
+# tool-calling and usage fields the manual loop reads; any newer release is fine.
+openai>=1.0
+
+# pytest is only needed to run tests/. It is intentionally NOT imported by any
+# harness module, so a bare checkout can still execute the dry run.
+# Install with: pip install pytest
+
+# Commit: note for requirements
